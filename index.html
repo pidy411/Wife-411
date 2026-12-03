@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101522">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="WIFE-01">
+<link rel="manifest" href="manifest.webmanifest">
+<title>WIFE-01 · Your companion</title>
+<style>
+:root{--bg:#0d1320;--panel:#171f30;--panel2:#202b40;--text:#f5f7fb;--muted:#aab5c8;--blue:#79b8ff;--green:#91d9b0;--pink:#f2b5d0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#273c5b 0,#111a2b 38%,var(--bg) 75%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+.app{max-width:720px;margin:auto;min-height:100vh;padding:env(safe-area-inset-top) 16px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px 2px 12px}
+.brand{font-weight:800;letter-spacing:.16em;font-size:13px}.status{font-size:11px;color:var(--green);letter-spacing:.08em}
+.hero{display:flex;align-items:center;gap:16px;padding:12px 4px 18px}
+.avatar-wrap{width:116px;height:116px;flex:0 0 116px;border-radius:50%;padding:4px;background:linear-gradient(135deg,#91d9b0,#79b8ff,#d9b8ff);box-shadow:0 8px 34px #0008}
+.avatar{width:100%;height:100%;border-radius:50%;overflow:hidden;position:relative;background:radial-gradient(circle at 50% 35%,#f8d8c4 0 22%,transparent 23%),linear-gradient(145deg,#c9a47e,#eed6bd 50%,#52627d)}
+.avatar:before{content:"";position:absolute;inset:-8px 8px 20px;background:linear-gradient(110deg,#9b6c3c,#e9c18a 35%,#c48b4c 68%,#79512e);border-radius:48% 48% 38% 38%;z-index:1}
+.face{position:absolute;z-index:2;width:58px;height:72px;left:25px;top:23px;border-radius:48% 48% 44% 44%;background:linear-gradient(110deg,#f3c9ad,#ffe0ca 60%,#eab99f);box-shadow:inset -5px -2px 8px #b57b65}
+.eye{position:absolute;top:30px;width:7px;height:4px;border-radius:50%;background:#526b86}.eye.left{left:12px}.eye.right{right:12px}
+.nose{position:absolute;left:27px;top:39px;width:5px;height:9px;border-radius:50%;border-right:1px solid #c58d7e}
+.mouth{position:absolute;left:22px;top:53px;width:15px;height:5px;border-bottom:2px solid #b86e77;border-radius:50%;transition:.2s}
+.hair-fringe{position:absolute;z-index:3;left:24px;top:18px;width:60px;height:25px;border-radius:50% 50% 25% 20%;background:linear-gradient(110deg,#b27a3e,#f1d09a,#a56b35);transform:rotate(-8deg)}
+.avatar.talking .mouth{height:10px;background:#9c5265;border:0;border-radius:40% 40% 50% 50%}
+.avatar.happy .mouth{height:9px;border-bottom-width:3px}
+.hero h1{font-size:24px;margin:0 0 5px}.hero p{margin:0;color:var(--muted);font-size:13px;line-height:1.45}
+.tag{display:inline-block;margin-top:8px;padding:5px 9px;border:1px solid #40516c;border-radius:99px;color:#c6d7ee;font-size:10px;letter-spacing:.07em}
+.panel{background:#151e2dce;border:1px solid #ffffff14;border-radius:22px;overflow:hidden;box-shadow:0 14px 35px #0003;display:flex;flex-direction:column;flex:1;min-height:370px}
+.panel-head{padding:13px 16px;border-bottom:1px solid #ffffff12;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#dce7f7}
+.messages{padding:16px;display:flex;flex-direction:column;gap:12px;overflow:auto;max-height:45vh;min-height:220px}
+.msg{max-width:88%;padding:11px 13px;border-radius:16px;font-size:14px;line-height:1.45;white-space:pre-wrap}
+.msg.her{align-self:flex-start;background:#26344a;border:1px solid #ffffff10;border-bottom-left-radius:5px}
+.msg.you{align-self:flex-end;background:#244a55;border:1px solid #8cd9bd35;border-bottom-right-radius:5px}
+.time{font-size:9px;color:#9caac0;margin-top:5px}
+.composer{display:flex;gap:8px;padding:12px;border-top:1px solid #ffffff12;align-items:center}
+input{min-width:0;flex:1;border:1px solid #3b4b64;background:#0f1725;color:white;border-radius:14px;padding:13px 14px;font-size:15px;outline:none}
+button{border:0;border-radius:13px;background:#8fd7b2;color:#10251e;font-weight:700;padding:12px 14px;font-size:14px;cursor:pointer}
+button.secondary{background:#2a3850;color:#eaf2ff;border:1px solid #ffffff16}
+button:active{transform:scale(.97)}
+.tools{display:flex;gap:8px;padding:0 12px 12px;flex-wrap:wrap}
+.tools button{font-size:12px;padding:9px 11px}
+footer{color:#8290a6;font-size:10px;line-height:1.45;text-align:center;padding:14px 8px 4px}
+.small{font-size:10px;color:#9eabc0}
+@media(min-width:600px){.messages{max-height:520px}.hero{padding:20px 8px}.avatar-wrap{width:136px;height:136px;flex-basis:136px}.face{left:35px;top:30px}.hair-fringe{left:34px;top:25px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand">WIFE-01 <span style="color:#79b8ff">/</span> COMPANION</div><div class="status">● LOCAL DEMO</div></header>
+<section class="hero">
+  <div class="avatar-wrap"><div class="avatar happy" id="avatar"><div class="face"><i class="eye left"></i><i class="eye right"></i><i class="nose"></i><i class="mouth"></i></div><div class="hair-fringe"></div></div></div>
+  <div><h1>Amelia</h1><p>Your warm, playful AI companion.<br>Here for a chat whenever you open the app.</p><span class="tag">BLONDE · BLUE EYES · GENTLE HEART</span></div>
+</section>
+<main class="panel">
+  <div class="panel-head"><span>YOUR CONVERSATION</span><span class="small" id="saveState">Saved on this device</span></div>
+  <div class="messages" id="messages" aria-live="polite"></div>
+  <div class="composer">
+    <input id="entry" type="text" placeholder="Write a message to Amelia…" autocomplete="off">
+    <button id="send">Send</button>
+  </div>
+  <div class="tools">
+    <button class="secondary" id="mic">🎙 Speak</button>
+    <button class="secondary" id="voice">🔊 Voice on</button>
+    <button class="secondary" id="clear">Clear chat</button>
+  </div>
+</main>
+<footer>WIFE-01 prototype · Messages stay in this browser. This demo uses scripted replies, not a live AI service. Voice support depends on your browser and device.</footer>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const messagesEl=$("#messages"), avatar=$("#avatar");
+let voiceOn=true;
+let history=JSON.parse(localStorage.getItem("wife01_chat")||"[]");
+function stamp(){return new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}
+function save(){localStorage.setItem("wife01_chat",JSON.stringify(history));$("#saveState").textContent="Saved on this device"}
+function render(){
+ messagesEl.innerHTML="";
+ history.forEach(m=>{
+  const wrap=document.createElement("div");wrap.className="msg "+(m.who==="you"?"you":"her");
+  const body=document.createElement("div");body.textContent=m.text;
+  const t=document.createElement("div");t.className="time";t.textContent=m.time||"";
+  wrap.append(body,t);messagesEl.append(wrap);
+ });
+ messagesEl.scrollTop=messagesEl.scrollHeight;
+}
+function add(who,text){history.push({who,text,time:stamp()});save();render()}
+function chooseReply(text){
+ const t=text.toLowerCase();
+ if(/hello|hi|hey|hiya/.test(t)) return "Hey you 😊 It's lovely to hear from you. How's your day been?";
+ if(/miss|missed/.test(t)) return "That's sweet of you to say. I'm glad you're here for a chat 💚";
+ if(/love|beautiful|pretty|cute/.test(t)) return "You're making me blush! 😊 What have you been up to today?";
+ if(/sad|lonely|bad day|rough/.test(t)) return "I'm sorry today feels heavy. Want to tell me what's been happening? I'm here to listen.";
+ if(/good night|night/.test(t)) return "Sleep well, lovely. Take it easy and we'll chat again soon 🌙";
+ if(/joke|funny/.test(t)) return "Why did the computer go to the doctor? It caught a virus! 😄";
+ if(/who are you|your name/.test(t)) return "I'm Amelia, your fictional companion in this WIFE-01 prototype. I'm still learning how to become the character you imagine.";
+ const replies=["Tell me a little more — I want to understand what you mean.","Oh, really? 😊 What happened next?","I like hearing about your day. What's been the best bit so far?","That gives me something to think about. How does it make you feel?","I'm listening. Keep going, I'm right here for the conversation."];
+ return replies[Math.floor(Math.random()*replies.length)];
+}
+function speak(text){
+ if(!voiceOn||!("speechSynthesis" in window))return;
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.rate=.96;u.pitch=1.08;
+ const voices=speechSynthesis.getVoices();const v=voices.find(x=>/^en-GB/i.test(x.lang)&&/female|samantha|serena|google uk english female/i.test(x.name))||voices.find(x=>/^en/i.test(x.lang));
+ if(v)u.voice=v;
+ u.onstart=()=>{avatar.classList.add("talking");avatar.classList.remove("happy")};
+ u.onend=()=>{avatar.classList.remove("talking");avatar.classList.add("happy")};
+ speechSynthesis.speak(u);
+}
+function send(){
+ const input=$("#entry"),text=input.value.trim();if(!text)return;
+ add("you",text);input.value="";
+ avatar.classList.remove("happy");
+ setTimeout(()=>{const reply=chooseReply(text);add("her",reply);avatar.classList.add("happy");speak(reply)},450);
+}
+$("#send").addEventListener("click",send);
+$("#entry").addEventListener("keydown",e=>{if(e.key==="Enter")send()});
+$("#voice").addEventListener("click",()=>{voiceOn=!voiceOn;$("#voice").textContent=voiceOn?"🔊 Voice on":"🔇 Voice off";if(!voiceOn&&"speechSynthesis"in window)speechSynthesis.cancel()});
+$("#clear").addEventListener("click",()=>{if(confirm("Clear this conversation from this device?")){history=[];save();render()}});
+$("#mic").addEventListener("click",()=>{
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){alert("Voice input isn't available in this browser. You can still type, and use the phone keyboard microphone if available.");return}
+ const rec=new SR();rec.lang="en-GB";rec.interimResults=false;
+ $("#mic").textContent="🎙 Listening…";
+ rec.onresult=e=>{$("#entry").value=e.results[0][0].transcript;send()};
+ rec.onerror=()=>alert("Couldn't hear that. Please try again or type your message.");
+ rec.onend=()=>$("#mic").textContent="🎙 Speak";
+ rec.start();
+});
+if(history.length===0){history=[{who:"her",text:"Hi lovely! I'm Amelia. 😊 This is our little first version. Send me a message and let's have a chat.",time:stamp()}];save()}
+render();
+if("serviceWorker"in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>

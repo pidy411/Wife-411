@@ -1,0 +1,9 @@
+{
+  "name": "WIFE-01 Companion",
+  "short_name": "WIFE-01",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0d1320",
+  "theme_color": "#101522",
+  "description": "A personal AI companion prototype"
+}
